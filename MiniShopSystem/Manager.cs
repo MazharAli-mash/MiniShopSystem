@@ -1,37 +1,22 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace MiniShopSystem
+﻿namespace MiniShopSystem
 {
-    // Manager inherits from User and handles shop inventory actions
-    internal class Manager : User
+    /// <summary>
+    /// Manager role inheriting from User with permissions scoped to an assigned product group.
+    /// </summary>
+    public class Manager : User
     {
-        public Inventory ShopInventory { get; } = new Inventory();
+        public int? AssignedGroupId { get; private set; }
 
-        public Product AddInventoryItem(string name, decimal price)
+        public Manager(int id, string firstName, string lastName, int? assignedGroupId)
+            : base(id, firstName, lastName, "Manager")
         {
-            return ShopInventory.AddProduct(name, price);
+            AssignedGroupId = assignedGroupId;
         }
 
-        public List<Product> ViewInventory()
+        public override string ShowInformation()
         {
-            return ShopInventory.GetAllProducts();
-        }
-
-        public bool EditInventoryItem(int id, string name, decimal price)
-        {
-            return ShopInventory.UpdateProduct(id, name, price);
-        }
-
-        public bool RemoveInventoryItem(int id)
-        {
-            return ShopInventory.DeleteProduct(id);
-        }
-
-        // Overrides User.ManageSystem to show manager-specific inventory status
-        public override string ManageSystem()
-        {
-            return $"Manager managing shop inventory ({ShopInventory.GetAllProducts().Count} items).";
+            string groupLabel = AssignedGroupId.HasValue ? $"Group #{AssignedGroupId.Value}" : "All Groups";
+            return $"[Manager] {FullName} (ID: {Id}) — Manages assigned products, discounts, and offers ({groupLabel}).";
         }
     }
 }
