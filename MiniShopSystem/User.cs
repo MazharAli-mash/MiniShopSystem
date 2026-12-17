@@ -6,7 +6,7 @@ namespace MiniShopSystem
     /// Base class representing a system user with encapsulated identity fields
     /// and polymorphic behavior for displaying role details.
     /// </summary>
-    public class User
+    public abstract class User
     {
         private string _firstName = string.Empty;
         private string _lastName = string.Empty;
@@ -52,9 +52,6 @@ namespace MiniShopSystem
         /// <summary>
         /// Polymorphic method overridden by derived user roles to describe access and identity.
         /// </summary>
-        public virtual string ShowInformation()
-        {
-            return $"[{Role}] {FullName} (ID: {Id}, Login: {LoginName}) — Standard user access.";
-        }
+        public abstract string ShowInformation();
     }
 }
