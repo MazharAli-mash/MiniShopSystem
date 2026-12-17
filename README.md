@@ -37,7 +37,7 @@ When the database is initialized on first run (against an empty `Users` table), 
 
 ## Running the Application
 
-1. Open the solution (`MiniShopSystem.sln`) in **Visual Studio**.
+1. Open the solution (`MiniShopSystem.slnx`) in **Visual Studio**.
 2. Restore NuGet packages (including `Microsoft.Data.Sqlite`) and build the project (**Ctrl+Shift+B**).
 3. Run with **F5**. On first launch, `minishopsystem.db` is created in the build output folder (`bin\Debug\<target-framework>\`) and populated with default seed data.
    * *Note:* If an older `minishopsystem.db` file already exists in the output folder from earlier runs, delete it before starting so the database re-seeds with the current accounts.
